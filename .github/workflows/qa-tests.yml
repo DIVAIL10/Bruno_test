@@ -1,0 +1,31 @@
+name: QA Automation - Bruno Tests
+
+# Déclencheur : à chaque fois qu'on pousse du code sur la branche main
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  api-testing:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Récupérer le code du dépôt
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    # 2. Installer Node.js (nécessaire pour Bruno CLI)
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    # 3. Installer Bruno CLI
+    - name: Install Bruno CLI
+      run: npm install -g @usebruno/cli
+
+    # 4. Lancer les tests (Exactement comme sur ton PC)
+    - name: Run Bruno Collection
+      run: bru run --env Dev

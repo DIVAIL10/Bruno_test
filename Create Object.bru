@@ -1,0 +1,36 @@
+meta {
+  name: Create Object
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+     "name": "Laptop Bruno Test",
+     "data": {
+        "year": 2025,
+        "price": 1500,
+        "CPU": "Intel Core i9",
+        "Hard disk size": "1 TB"
+     }
+  }
+}
+
+vars:post-response {
+  newObjectId: res.body.name
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
